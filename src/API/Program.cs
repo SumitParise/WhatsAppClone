@@ -103,16 +103,31 @@ app.MapHub<ChatHub>("/hubs/chat");
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
-    try
+    var logger = services.GetRequiredService<ILogger<Program>>();
+    var context = services.GetRequiredService<ApplicationDbContext>();
+    var passwordHasher = services.GetRequiredService<IPasswordHasher>();
+
+    int retries = 6;
+    while (retries > 0)
     {
-        var context = services.GetRequiredService<ApplicationDbContext>();
-        var passwordHasher = services.GetRequiredService<IPasswordHasher>();
-        await DbInitializer.SeedAsync(context, passwordHasher);
-    }
-    catch (Exception ex)
-    {
-        var logger = services.GetRequiredService<ILogger<Program>>();
-        logger.LogError(ex, "An error occurred during database migration or seeding.");
+        try
+        {
+            logger.LogInformation("Attempting to run database migrations (retries remaining: {Retries})...", retries);
+            await DbInitializer.SeedAsync(context, passwordHasher);
+            logger.LogInformation("Database migrated and seeded successfully.");
+            break;
+        }
+        catch (Exception ex)
+        {
+            retries--;
+            logger.LogWarning(ex, "Database migration failed. {Retries} attempts left.", retries);
+            if (retries == 0)
+            {
+                logger.LogCritical(ex, "Database migration failed after multiple retries. Exiting application.");
+                throw;
+            }
+            await Task.Delay(3000);
+        }
     }
 }
 
