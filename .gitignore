@@ -1,0 +1,43 @@
+# Node.js
+client/node_modules/
+client/dist/
+client/dist-ssr/
+client/*.local
+client/.eslintcache
+
+# .NET / C#
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleasing/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# EF Core User Secrets & App Settings local overrides
+client/.env
+client/.env.local
+src/API/appsettings.Development.json
+src/API/appsettings.Local.json
+
+# IDEs & Editors
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.swp
+*.bak
+*.tmp
+*.log
+
+# Docker
+.dockerignore
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/API/">
+    <Project Path="API/WhatsAppClone.API.csproj" />
+  </Folder>
+  <Folder Name="/Application/">
+    <Project Path="Application/WhatsAppClone.Application.csproj" />
+  </Folder>
+  <Folder Name="/Domain/">
+    <Project Path="Domain/WhatsAppClone.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="Infrastructure/WhatsAppClone.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Persistence/">
+    <Project Path="Persistence/WhatsAppClone.Persistence.csproj" />
+  </Folder>
+</Solution>

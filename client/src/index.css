@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  /* WhatsApp Light Theme Colors */
+  --wa-bg-app: #eae6df;
+  --wa-bg-header: #00a884;
+  --wa-bg-panel: #f0f2f5;
+  --wa-bg-chat: #efeae2;
+  --wa-bg-chat-bubble-out: #d9fdd3;
+  --wa-bg-chat-bubble-in: #ffffff;
+  --wa-border-default: #e9edef;
+  
+  --wa-text-primary: #111b21;
+  --wa-text-secondary: #667781;
+  --wa-text-green: #00a884;
+  --wa-text-blue: #53bdeb;
+}
+
+.dark {
+  /* WhatsApp Dark Theme Colors */
+  --wa-bg-app: #0a1014;
+  --wa-bg-header: #202c33;
+  --wa-bg-panel: #111b21;
+  --wa-bg-chat: #0b141a;
+  --wa-bg-chat-bubble-out: #005c4b;
+  --wa-bg-chat-bubble-in: #202c33;
+  --wa-border-default: #222e35;
+  
+  --wa-text-primary: #e9edef;
+  --wa-text-secondary: #8696a0;
+  --wa-text-green: #00e676;
+  --wa-text-blue: #53bdeb;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+  background-color: var(--wa-bg-app);
+  color: var(--wa-text-primary);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 20, 26, 0.2);
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(233, 237, 239, 0.15);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 20, 26, 0.35);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(233, 237, 239, 0.3);
+}
+
+/* Ripple and button resets */
+button {
+  cursor: pointer;
+  outline: none;
+}
+button:focus {
+  outline: none;
+}
+
+/* Custom chat background */
+.wa-chat-bg {
+  background-color: var(--wa-bg-chat);
+  background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+  background-repeat: repeat;
+  background-size: auto;
+  opacity: 0.4;
+}
+
+.dark .wa-chat-bg {
+  opacity: 0.06;
+  filter: invert(1);
+}
