@@ -91,3 +91,15 @@ button:focus {
   opacity: 0.06;
   filter: invert(1);
 }
+
+@keyframes loading {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
