@@ -10,6 +10,7 @@ public interface IUserRepository
     Task<User?> GetByEmailAsync(string email);
     Task<User?> GetByUsernameAsync(string username);
     Task<User?> GetByPhoneAsync(string phone);
+    Task<User?> GetByRefreshTokenAsync(string token);
     Task AddAsync(User user);
     void Update(User user);
 }

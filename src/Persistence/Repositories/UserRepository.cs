@@ -43,6 +43,14 @@ public class UserRepository : IUserRepository
             .FirstOrDefaultAsync(u => u.Phone == phone);
     }
 
+    public async Task<User?> GetByRefreshTokenAsync(string token)
+    {
+        return await _context.Users
+            .Include(u => u.Settings)
+            .Include(u => u.RefreshTokens)
+            .FirstOrDefaultAsync(u => u.RefreshTokens.Any(rt => rt.Token == token));
+    }
+
     public async Task AddAsync(User user)
     {
         await _context.Users.AddAsync(user);

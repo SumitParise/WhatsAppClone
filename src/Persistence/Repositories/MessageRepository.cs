@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using WhatsAppClone.Application.Interfaces;
 using WhatsAppClone.Domain.Entities;
+using WhatsAppClone.Domain.Enums;
 
 namespace WhatsAppClone.Persistence.Repositories;
 
@@ -37,6 +38,12 @@ public class MessageRepository : IMessageRepository
             .Take(take)
             .OrderBy(m => m.CreatedAt)
             .ToListAsync();
+    }
+
+    public async Task<int> GetUnreadCountAsync(Guid chatId, Guid userId)
+    {
+        return await _context.Messages
+            .CountAsync(m => m.ChatId == chatId && m.SenderId != userId && m.Status != MessageStatus.Read);
     }
 
     public async Task AddAsync(Message message)
