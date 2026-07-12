@@ -47,7 +47,8 @@ export default function ProfileDrawer({ isOpen, onClose }: ProfileDrawerProps) {
     setUploading(true);
     try {
       const { fileUrl } = await fileApi.uploadFile(file);
-      await handleUpdateProfile('avatarUrl', `http://localhost:5000${fileUrl}`);
+      const baseUrl = (import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api').replace('/api', '');
+      await handleUpdateProfile('avatarUrl', `${baseUrl}${fileUrl}`);
     } catch (err) {
       console.error('Error uploading avatar:', err);
     } finally {

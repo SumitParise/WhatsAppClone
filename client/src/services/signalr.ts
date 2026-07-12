@@ -2,7 +2,7 @@ import { HubConnection, HubConnectionBuilder, LogLevel } from '@microsoft/signal
 import { store } from '../redux/store';
 import { addMessage, setTyping, setPresence } from '../redux/slices/chatSlice';
 
-const BASE_HUB_URL = 'http://localhost:5000/hubs';
+const BASE_HUB_URL = import.meta.env.VITE_HUB_URL ?? 'http://localhost:5000/hubs';
 
 class SignalRService {
   private presenceConnection: HubConnection | null = null;

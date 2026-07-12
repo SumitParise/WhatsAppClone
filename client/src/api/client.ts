@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:5000/api'; // Fallback to Docker compose / standard HTTP port
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api';
 
 export const client = axios.create({
   baseURL: API_BASE_URL,

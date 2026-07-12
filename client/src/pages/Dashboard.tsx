@@ -187,7 +187,8 @@ export default function Dashboard() {
     setShowAttachMenu(false);
     try {
       const uploadRes = await fileApi.uploadFile(file);
-      const url = `http://localhost:5000${uploadRes.fileUrl}`;
+      const baseUrl = (import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api').replace('/api', '');
+      const url = `${baseUrl}${uploadRes.fileUrl}`;
 
       const msg = await messageApi.sendMessage({
         chatId: activeChatId,

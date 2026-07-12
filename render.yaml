@@ -1,0 +1,45 @@
+services:
+  # ─────────────────────────────────────────
+  # Backend .NET 10 API
+  # ─────────────────────────────────────────
+  - type: web
+    name: whatsapp-clone-api
+    runtime: docker
+    dockerfilePath: ./src/Dockerfile
+    dockerContext: ./src
+    plan: free
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__DefaultConnection
+        sync: false   # ← paste your Supabase connection string in Render dashboard
+      - key: Redis__ConnectionString
+        sync: false   # ← paste your Upstash Redis URL in Render dashboard
+      - key: JwtSettings__Secret
+        generateValue: true
+      - key: JwtSettings__Issuer
+        value: WhatsAppCloneAPI
+      - key: JwtSettings__Audience
+        value: WhatsAppCloneClient
+      - key: JwtSettings__ExpiryMinutes
+        value: "15"
+      - key: JwtSettings__RefreshExpiryDays
+        value: "7"
+      - key: Cors__AllowedOrigins
+        sync: false   # ← paste your Vercel frontend URL after deploying frontend
+      - key: FileStorage__UploadDirectory
+        value: wwwroot/uploads
+
+  # ─────────────────────────────────────────
+  # Frontend React / Vite
+  # ─────────────────────────────────────────
+  - type: web
+    name: whatsapp-clone-client
+    runtime: static
+    staticPublishPath: ./client/dist
+    buildCommand: cd client && npm install && npm run build
+    pullRequestPreviewsEnabled: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

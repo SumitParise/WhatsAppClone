@@ -63,11 +63,14 @@ builder.Services.AddAuthentication(options =>
 });
 
 // Add CORS Policy for Vite frontend
+var allowedOrigins = builder.Configuration["Cors:AllowedOrigins"]?.Split(",", StringSplitOptions.RemoveEmptyEntries)
+    ?? new[] { "http://localhost:5173", "http://127.0.0.1:5173" };
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("CorsPolicy", policy =>
     {
-        policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
+        policy.WithOrigins(allowedOrigins)
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
@@ -88,7 +91,12 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseStaticFiles();
-app.UseHttpsRedirection();
+
+// Only redirect HTTPS in development - cloud providers handle SSL at gateway level
+if (app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseCors("CorsPolicy");
 
